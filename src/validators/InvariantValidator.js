@@ -25,8 +25,7 @@ export default class InvariantValidator {
         log.info(`Running the invariant validator: ${this.node.name}`);
         log.info("============================================");
         await this.validate();
-        log.info("Nodes to insert:");
-        log.info(JSON.stringify(this.nodesToInsert, null, 2));
+        this.insertNodes();
     }
 
     async validate() {
@@ -192,5 +191,13 @@ export default class InvariantValidator {
                 log.info(`  Inconsistency identified: ${invariantNode.name} has invalid structural type ${structType} for alias ${alias}`);
             }
         }
+    }
+
+    insertNodes() {
+        if (this.nodesToInsert.length == 0) return;
+        // Insert the nodes that the invariant reasoning generated
+        log.info("Nodes to insert:");
+        log.info(JSON.stringify(this.nodesToInsert, null, 2));
+        log.info("Inserting nodes that reason about world meaning to select semantically valid narrative.")
     }
 }

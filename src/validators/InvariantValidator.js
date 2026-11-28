@@ -99,17 +99,33 @@ export default class InvariantValidator {
             let decisionNodeIndex, impulseNodeIndex;
             for (const [index, node] of narrativeInfo.narrative.entries()) {
                 if (node.name === "if") {
-                    log.info(`Decision node: ${node.args[0].value}`);
                     decisionNodeIndex = index;
                 }
             }
             for (const [index, node] of narrativeInfo.narrative.entries()) {
                 const schema = await this.schema.getPrimitiveSchema(node.name);
                 if (schema.impulse ) {
-                    log.info(`Impulse node: ${node.name}`);
                     impulseNodeIndex = index;
                 }
             }
+
+            
+            log.info(`Impulse node: ${narrativeInfo.narrative[impulseNodeIndex].name}`);
+            log.info(`Decision node: if ${narrativeInfo.narrative[decisionNodeIndex].args[0].value}`);
+
+            // Temporarily placing a message in place of the actual reasoning to select semantically valid narrative
+            const invMessage =`Reason about world state for ${invariantNode.name} and property ${propertyToCheck}\n`;
+            const tempDisplayNode = {
+                "name": "terminal_display",
+                "args": [
+                    {
+                        "argName": "message",
+                        "argType": "const",
+                        "value": invMessage
+                    }   
+                ]           
+            }
+            log.info(invMessage);
 
             // Now we have the decision node and the impulse node, the invariant can
             // be placed at the decision node and semantic validity can be restored

@@ -16,6 +16,7 @@ export default class InvariantValidator {
         this.node = node;
         this.invariant = invariant;
         this.schema = schema;
+        this.nodesToInsert = [];
     }
 
     async run() {
@@ -24,6 +25,8 @@ export default class InvariantValidator {
         log.info(`Running the invariant validator: ${this.node.name}`);
         log.info("============================================");
         await this.validate();
+        log.info("Nodes to insert:");
+        log.info(JSON.stringify(this.nodesToInsert, null, 2));
     }
 
     async validate() {
@@ -126,6 +129,11 @@ export default class InvariantValidator {
                 ]           
             }
             log.info(invMessage);
+
+            this.nodesToInsert.push({
+                decisionNodeId : narrativeInfo.narrative[decisionNodeIndex].id,
+                nodeToInsert : tempDisplayNode
+            });
 
             // Now we have the decision node and the impulse node, the invariant can
             // be placed at the decision node and semantic validity can be restored

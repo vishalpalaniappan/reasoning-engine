@@ -1511,8 +1511,44 @@
                                             }
                                         ]
                                     },
+                                    "else": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "name": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "name"
+                                            ]
+                                        }
+                                    },
+                                    "elseif": {
+                                        "type": "object",
+                                        "properties": {
+                                            "name": {
+                                                "const": "if"
+                                            }
+                                        },
+                                        "required": [
+                                            "name"
+                                        ]
+                                    },
                                     "body": {
-                                        "type": "array"
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "name": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "name"
+                                            ]
+                                        }
                                     }
                                 },
                                 "invariants": [

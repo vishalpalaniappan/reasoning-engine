@@ -77,19 +77,18 @@ export default class InvariantValidator {
             for (let i = 0; i < narrativeInfo.narrative.length; i++) {
                 const node = narrativeInfo.narrative[i];
 
+                // Check if the node updates the alias
                 if (!("alias" in node) || node.alias.aliasName !== alias) continue;
 
+                // Check f the node introduces the alias
                 if (node.name === "introduce" && node?.alias?.aliasName === alias) {
                     foundIndex = i;
                     continue
                 } 
-            
+                
+                // Check if the node modifies the relevant property
                 const schema = await this.schema.getPrimitiveSchema(node.name);
-
-                if (!("modifies" in schema)) {
-                    continue;
-                };
-
+                if (!("modifies" in schema)) continue;
                 if (Object.keys(schema["modifies"]).includes(propertyToCheck)) {
                     foundIndex = i;
                 }
@@ -101,15 +100,11 @@ export default class InvariantValidator {
             
             let decisionNodeIndex, impulseNodeIndex;
             for (const [index, node] of narrativeInfo.narrative.entries()) {
-                if (node.name === "if") {
-                    decisionNodeIndex = index;
-                }
+                if (node.name === "if") decisionNodeIndex = index;
             }
             for (const [index, node] of narrativeInfo.narrative.entries()) {
                 const schema = await this.schema.getPrimitiveSchema(node.name);
-                if (schema.impulse ) {
-                    impulseNodeIndex = index;
-                }
+                if (schema.impulse ) impulseNodeIndex = index;
             }
 
             

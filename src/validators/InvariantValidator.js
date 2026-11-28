@@ -96,20 +96,18 @@ export default class InvariantValidator {
 
             // TODO: The initial value could also violate the invariant
             
-            let decisionNode, impulseNode;
-            for (const node of narrativeInfo.narrative.reverse()) {
+            let decisionNodeIndex, impulseNodeIndex;
+            for (const [index, node] of narrativeInfo.narrative.entries()) {
                 if (node.name === "if") {
                     log.info(`Decision node: ${node.args[0].value}`);
-                    decisionNode = node;
-                    break;
+                    decisionNodeIndex = index;
                 }
             }
-            for (const node of narrativeInfo.narrative.reverse()) {
+            for (const [index, node] of narrativeInfo.narrative.entries()) {
                 const schema = await this.schema.getPrimitiveSchema(node.name);
                 if (schema.impulse ) {
                     log.info(`Impulse node: ${node.name}`);
-                    impulseNode = node;
-                    break;
+                    impulseNodeIndex = index;
                 }
             }
 

@@ -218,7 +218,7 @@ export default class InvariantValidator {
         for (const [index, node] of nodes.entries()) {
             if (node.id  === id) {
                 return {
-                    body: nodes,
+                    node: node,
                     index: index
                 }
             }
@@ -256,7 +256,7 @@ export default class InvariantValidator {
                 continue;
             }
 
-            found.body.splice(found.index, 0, nodeInfo.nodeToInsert);
+            found.node.body.splice(0, 0, nodeInfo.nodeToInsert);
             log.info("Inserted node into narrative.")
         }
     }

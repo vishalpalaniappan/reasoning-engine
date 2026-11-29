@@ -31,7 +31,7 @@
                             "value": true
                         }
                     ],
-                    "id": "671c17d6-46a4-4122-8d8d-7d534dee3bae"
+                    "id": "c11da74c-4332-447c-a637-d491a2e51504"
                 },
                 {
                     "name": "terminal_display",
@@ -42,13 +42,13 @@
                             "value": "\nWelcome to Cabbage Corp Coffee Shop."
                         }
                     ],
-                    "id": "9a30536e-4ddd-47fc-8173-33037d5d0c53"
+                    "id": "9a03cf3b-df75-483b-b66b-c19d50617b58"
                 },
                 {
                     "name": "invoke",
                     "behaviorName": "visitShop",
                     "args": [],
-                    "id": "43152a16-10ed-4c9b-a4b9-18c49de24b24"
+                    "id": "45dfb1d6-6ecb-426c-a149-8a2ae6f96240"
                 },
                 {
                     "name": "terminal_display",
@@ -59,10 +59,10 @@
                             "value": "Thanks for visiting Cabbage Corp Coffee Shop."
                         }
                     ],
-                    "id": "bdd0f454-4ea9-4973-ad9d-3ccafc8ef35e"
+                    "id": "b84a04cb-b40c-46b4-b867-0a060ca7e004"
                 }
             ],
-            "id": "3b7813a5-191c-4806-9596-3f948d6bbf68"
+            "id": "e9b7f4a8-fb34-4762-bac5-2d3bac558473"
         },
         {
             "name": "behavior",
@@ -92,7 +92,7 @@
                             "value": false
                         }
                     ],
-                    "id": "0d9de205-f25b-47be-a5da-54df5395a162"
+                    "id": "9549fc73-8f3f-4eef-a358-629d0a67d047"
                 },
                 {
                     "name": "terminal_display",
@@ -103,7 +103,7 @@
                             "value": "menu"
                         }
                     ],
-                    "id": "ed5c3496-b17d-4e60-b2f0-3a602d35816a"
+                    "id": "ee78dfac-f69c-4b9f-8782-92ab5e3eafbe"
                 },
                 {
                     "name": "terminal_input",
@@ -112,7 +112,7 @@
                         "introduce": true
                     },
                     "args": [],
-                    "id": "5fd6fece-3d92-4012-b636-0c0e40810670"
+                    "id": "06767b9a-5cd6-4977-87a3-b424ecf2f434"
                 },
                 {
                     "name": "equals",
@@ -132,7 +132,7 @@
                             "value": "a"
                         }
                     ],
-                    "id": "289dace1-b5a7-4404-bb7b-818b9cc3545f"
+                    "id": "7785fedc-c266-4060-baa2-774ac79ce1d8"
                 },
                 {
                     "name": "if",
@@ -148,16 +148,16 @@
                             "name": "invoke",
                             "behaviorName": "addCoffeeToCart",
                             "args": [],
-                            "id": "bd41e951-692c-4125-82da-fb84bd70a666"
+                            "id": "71f18b1a-289a-45de-b355-e3420f76bb2a"
                         },
                         {
                             "name": "invoke",
                             "behaviorName": "visitShop",
                             "args": [],
-                            "id": "e1c4cc56-542b-4e45-a22b-8d98cba2b0a5"
+                            "id": "599294d0-f843-4c3a-b99d-3ca0ff88ef86"
                         }
                     ],
-                    "id": "e3218242-c736-4693-9b31-2cc5cd238654"
+                    "id": "732010ba-1465-4195-a609-f6f9eb86814c"
                 },
                 {
                     "name": "equals",
@@ -177,7 +177,7 @@
                             "value": "d"
                         }
                     ],
-                    "id": "3916de79-2425-4d28-b3f9-33ff65f9f009"
+                    "id": "0a9bc5b9-8901-4cf1-b9d4-2924c5d8c3b0"
                 },
                 {
                     "name": "if",
@@ -193,16 +193,16 @@
                             "name": "invoke",
                             "behaviorName": "displayCart",
                             "args": [],
-                            "id": "1248f47b-19d5-4380-bbeb-c2c6987e8fdd"
+                            "id": "4fd506d1-5fe0-4139-bf97-b848e3727c40"
                         },
                         {
                             "name": "invoke",
                             "behaviorName": "visitShop",
                             "args": [],
-                            "id": "61e6b19f-7016-4347-90ac-e55ad5c5f32e"
+                            "id": "18918cf7-6f68-489f-a9fc-022d1a6706ed"
                         }
                     ],
-                    "id": "641918bf-43eb-4439-a2f8-02eb6321342c"
+                    "id": "04b5e0d3-c7f1-4701-a238-156e95fc8fe3"
                 },
                 {
                     "name": "equals",
@@ -222,7 +222,7 @@
                             "value": "c"
                         }
                     ],
-                    "id": "ecf56639-68e7-4683-a5e4-289d1299a178"
+                    "id": "871df1e5-60c6-469a-842c-d982297d8f0d"
                 },
                 {
                     "name": "if",
@@ -243,16 +243,16 @@
                                     "value": "User chose to checkout cart."
                                 }
                             ],
-                            "id": "a1092719-5797-4d49-a297-77f6de531aff"
+                            "id": "0af969e3-1790-41db-a1ce-bbc1a9a46c5a"
                         },
                         {
                             "name": "invoke",
                             "behaviorName": "checkoutCart",
                             "args": [],
-                            "id": "f5cf1173-33f6-431a-8921-bdbdf2a947d0"
+                            "id": "c27258b7-7584-44eb-86fc-3d53ecf79844"
                         }
                     ],
-                    "id": "0d4d3d0f-62c4-4d2f-9cdf-299e513d03e3"
+                    "id": "483461fc-f572-4e8f-800a-854421d73463"
                 },
                 {
                     "name": "equals",
@@ -272,27 +272,7 @@
                             "value": "r"
                         }
                     ],
-                    "id": "d9c0707f-0800-475d-9625-09d0a5c3404f"
-                },
-                {
-                    "name": "terminal_display",
-                    "args": [
-                        {
-                            "argName": "message",
-                            "argType": "const",
-                            "value": "Reason about world state for remove_from_end_of_list and property length\n"
-                        }
-                    ]
-                },
-                {
-                    "name": "terminal_display",
-                    "args": [
-                        {
-                            "argName": "message",
-                            "argType": "const",
-                            "value": "Reason about world state for remove_from_end_of_list and property length\n"
-                        }
-                    ]
+                    "id": "add176b3-0495-40da-a298-4505c88f16a6"
                 },
                 {
                     "name": "if",
@@ -310,10 +290,30 @@
                                 {
                                     "argName": "message",
                                     "argType": "const",
+                                    "value": "Reason about world state for remove_from_end_of_list and property length\n"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "terminal_display",
+                            "args": [
+                                {
+                                    "argName": "message",
+                                    "argType": "const",
+                                    "value": "Reason about world state for remove_from_end_of_list and property length\n"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "terminal_display",
+                            "args": [
+                                {
+                                    "argName": "message",
+                                    "argType": "const",
                                     "value": "User chose to remove item from cart."
                                 }
                             ],
-                            "id": "7acb7e8d-30d3-456d-9b93-a271002a94fc"
+                            "id": "3019aab2-914c-4947-bff8-4b70fb2c0f11"
                         },
                         {
                             "name": "remove_from_end_of_list",
@@ -324,19 +324,19 @@
                                     "value": "shopping_cart"
                                 }
                             ],
-                            "id": "6338795e-ab51-4421-ad96-42c4fe2b647f"
+                            "id": "e43b46db-33e7-416e-9f4b-bedb6f871f21"
                         },
                         {
                             "name": "invoke",
                             "behaviorName": "visitShop",
                             "args": [],
-                            "id": "c0adb765-3c19-4792-992b-9a1e58daee35"
+                            "id": "fa81aa15-9055-4da3-a5a3-72b16e4e3910"
                         }
                     ],
-                    "id": "93d0f5a7-4cdf-43b4-94e4-4aa038b519cd"
+                    "id": "72700fbb-4ba9-4bfa-aa97-20e8541b6854"
                 }
             ],
-            "id": "e57e69d9-a0f7-44e3-884a-cd2aac3850be"
+            "id": "48d14a41-6b3a-40e8-a6a3-84d1c9c0900e"
         },
         {
             "name": "behavior",
@@ -352,7 +352,7 @@
                             "value": "User chose to add coffee to cart."
                         }
                     ],
-                    "id": "1b999b6e-b046-480d-83de-a8536176e919"
+                    "id": "83aebef0-47e3-46f9-b619-1547644b7cce"
                 },
                 {
                     "name": "insert_at_end_of_list",
@@ -368,10 +368,10 @@
                             "value": "shopping_cart"
                         }
                     ],
-                    "id": "dc3d5587-02ac-414e-8701-925dcdb555f5"
+                    "id": "d88f86eb-6bc2-446f-9525-4d69ffcd3061"
                 }
             ],
-            "id": "7c7ade5c-39ec-4797-9f20-8d1cae49f286"
+            "id": "c38431bc-d37f-4429-b0b7-fbacf42cf4ec"
         },
         {
             "name": "behavior",
@@ -387,7 +387,7 @@
                             "value": "User chose to display cart."
                         }
                     ],
-                    "id": "26f70463-c3ef-4eb7-9bbc-fef5e1a71620"
+                    "id": "59a27a62-60f4-4950-821f-9cf5a3386f73"
                 },
                 {
                     "name": "terminal_display",
@@ -398,10 +398,10 @@
                             "value": "shopping_cart"
                         }
                     ],
-                    "id": "4377189a-61ce-4e22-8922-2b17047d9714"
+                    "id": "a7c21bfa-8589-440b-b206-b82686efeedf"
                 }
             ],
-            "id": "16103199-6fc8-4a43-a35b-0dec3344239f"
+            "id": "bc5113cc-6384-4281-9761-ae7f231f8239"
         },
         {
             "name": "behavior",
@@ -422,7 +422,7 @@
                             "value": "shopping_cart"
                         }
                     ],
-                    "id": "b5ad24f2-74ff-4122-ae4e-cacaa0518081"
+                    "id": "9c7ef83f-7ee2-4626-a54c-a3f53bd83e35"
                 },
                 {
                     "name": "introduce",
@@ -447,7 +447,7 @@
                             "value": false
                         }
                     ],
-                    "id": "6fcaabc7-80af-414f-af5c-b6d84175a6c0"
+                    "id": "c0e5dbf8-2a04-4bff-bd92-cd75d7cfd271"
                 },
                 {
                     "name": "introduce",
@@ -472,7 +472,7 @@
                             "value": true
                         }
                     ],
-                    "id": "e777c651-91ac-4260-89e4-e95fde8e5d4f"
+                    "id": "189a52c9-f078-4496-8a6d-90b194dfbf31"
                 },
                 {
                     "name": "multiply",
@@ -492,7 +492,7 @@
                             "value": "coffee_cost"
                         }
                     ],
-                    "id": "59c45dcf-83c0-403c-a2da-29e8de3afef2"
+                    "id": "a1874919-7538-4015-ad39-10c47f23361d"
                 },
                 {
                     "name": "terminal_display",
@@ -503,7 +503,7 @@
                             "value": "\nPlease enter the amount owed to pay bill (in CAD):"
                         }
                     ],
-                    "id": "4ac83982-dc51-4069-8aa9-5c028c647ac8"
+                    "id": "95c2d756-367e-418f-820d-b6dbec9a6187"
                 },
                 {
                     "name": "terminal_display",
@@ -514,7 +514,7 @@
                             "value": "total_cart_cost"
                         }
                     ],
-                    "id": "bf90c69c-d0cb-425d-8989-0b76960ab9b7"
+                    "id": "01d83fa3-23c8-42cc-8d50-5dc4b6c62011"
                 },
                 {
                     "name": "terminal_input",
@@ -524,7 +524,7 @@
                         "introduce": true
                     },
                     "args": [],
-                    "id": "3cca7162-d026-41fa-b9ec-17d2c6e6b60a"
+                    "id": "97913fe2-d57b-4cc7-80c9-c27a65fbddb1"
                 },
                 {
                     "name": "cast_string_to_float",
@@ -538,7 +538,7 @@
                             "value": "user_payment"
                         }
                     ],
-                    "id": "ea2a7e09-bfe3-4485-a59a-83540794eed9"
+                    "id": "309d3887-3268-472b-94d3-abb79a1cdf18"
                 },
                 {
                     "name": "not_equals",
@@ -559,7 +559,7 @@
                             "value": "total_cart_cost"
                         }
                     ],
-                    "id": "76c714e2-625f-4635-8fa1-1951bef64ba7"
+                    "id": "45c2d635-9dbd-472f-a668-32b2e2a37533"
                 },
                 {
                     "name": "if",
@@ -580,19 +580,19 @@
                                     "value": "Payment invalid, try again."
                                 }
                             ],
-                            "id": "d4ad789a-e05e-43ca-a303-0cd6c114ceb5"
+                            "id": "f99c32c1-7200-4b07-8f95-e09f1832b90b"
                         },
                         {
                             "name": "invoke",
                             "behaviorName": "checkoutCart",
                             "args": [],
-                            "id": "9e0605db-f025-417a-82ac-9be9711e86aa"
+                            "id": "bc40c2d3-d540-4781-886c-2cb14fabff0e"
                         }
                     ],
-                    "id": "42a1c55c-52de-42b7-9597-947bd82ed843"
+                    "id": "354e6b80-796c-452c-bd44-f90b56f4a96c"
                 }
             ],
-            "id": "962cec27-38bd-4b27-b3b5-2beee70422b0"
+            "id": "268e7894-c20c-4e7b-aa1a-fb8c916c8d5d"
         },
         {
             "name": "participant",
@@ -607,7 +607,7 @@
                             "value": "list"
                         }
                     ],
-                    "id": "c4546e2f-892f-44e1-9fe6-d56ce1af97fc"
+                    "id": "e50d51e5-fff6-428b-9ffa-be7a7f7b4cf2"
                 },
                 {
                     "name": "initial_value",
@@ -618,7 +618,7 @@
                             "value": []
                         }
                     ],
-                    "id": "c2623afd-c76c-4aad-b633-726c753b9bcd"
+                    "id": "1766c220-a1fa-44d4-918b-352ed170ac78"
                 },
                 {
                     "name": "list_contains",
@@ -632,10 +632,10 @@
                             ]
                         }
                     ],
-                    "id": "46de69cc-6f54-4cd8-8f49-33aa599e5653"
+                    "id": "c5486824-3f46-48df-9a4b-cda6845535b5"
                 }
             ],
-            "id": "74ce89da-5610-43a7-8e42-2bd6bea33420"
+            "id": "792e1514-213e-405f-99b1-febe32937fcf"
         },
         {
             "name": "participant",
@@ -650,7 +650,7 @@
                             "value": "string"
                         }
                     ],
-                    "id": "454705f1-fa49-44fc-8011-f31cf9ed685d"
+                    "id": "4457fb34-dd17-464c-a9d8-594960db5919"
                 },
                 {
                     "name": "initial_value",
@@ -661,10 +661,10 @@
                             "value": "\"\\nEnter a to add coffee to cart($1.80), d to display shopping cart, c to checkout, r to remove from cart and anything else to exit.\""
                         }
                     ],
-                    "id": "3b3d6ef0-a353-44a2-b482-220bfb984f28"
+                    "id": "df4f5983-33b2-44f0-a628-ac8503a030d7"
                 }
             ],
-            "id": "b77de3a8-8fe2-40b0-9b6b-45f33b5fd78b"
+            "id": "d40927b2-1475-452f-b7be-de347d8e06ad"
         },
         {
             "name": "participant",
@@ -679,7 +679,7 @@
                             "value": "float"
                         }
                     ],
-                    "id": "038d3dd7-a57e-4218-9ed8-6dbdd8a25f10"
+                    "id": "3364585b-b692-4212-b7da-63a13916db87"
                 },
                 {
                     "name": "initial_value",
@@ -690,10 +690,10 @@
                             "value": 1.8
                         }
                     ],
-                    "id": "c43386d0-2df9-4acd-abd1-1b41033fbf3d"
+                    "id": "fa567905-32df-4ce1-b232-e31c021a0841"
                 }
             ],
-            "id": "21aefef4-babd-4df5-84e5-389312c3f79b"
+            "id": "4ad1d06b-2794-4598-ae42-896d4da01678"
         },
         {
             "name": "participant",
@@ -708,10 +708,10 @@
                             "value": "float"
                         }
                     ],
-                    "id": "7500724d-bade-42cf-b16a-ab492de8b0ce"
+                    "id": "0a781d61-ca9b-4dea-b381-c2d76f287ff5"
                 }
             ],
-            "id": "9d2f90d6-501c-4af8-8cce-b80752f9a8b0"
+            "id": "4c60b336-5e67-4afa-9957-3e49564315ae"
         }
     ]
 }

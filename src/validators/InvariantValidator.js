@@ -193,23 +193,59 @@ export default class InvariantValidator {
         }
     }
 
+    /**
+     * Recursively visits narrative tree and finds node with the id.
+     * 
+     * @param {Object} nodes 
+     * @param {String} id 
+     * @returns 
+     */
+    findNodeByID (nodes, id) {
+        for (const [index, node] of nodes.entries()) {
+            if (node.id  === id) {
+                return {
+                    body: nodes,
+                    index: index
+                }
+            }
+            if ("body" in node) {
+                const found = this.findNodeByID(node.body, id);
+                if (found) return found;
+            }
+        }
+    }
+
+    /**
+     * Inserts the relevant nodes into the narrative.
+     * 
+     * @returns 
+     */
     insertNodes() {
         if (this.nodesToInsert.length == 0) return;
-        // Insert the nodes that the invariant reasoning generated
+        
         log.info("Nodes to insert:");
         log.info(JSON.stringify(this.nodesToInsert, null, 2));
-        log.info("Inserting nodes that reason about world meaning to select semantically valid narrative.")
-
 
         for (const nodeInfo of this.nodesToInsert) {
-            const decisionNodeId = nodeInfo.decisionNodeId;
-            const nodeToInsert = nodeInfo.nodeToInsert;
-
             // Insert node before node with the decision ID.
-            // This is a temporary synthesis (just display message), it will be replaced with
-            // the actual reasoning.
+            // This is a temporary synthesis (just display message), it will be replaced with the actual reasoning.
 
-            log.info(`Inserting node: ${nodeToInsert.args[0].value}`)
+            // TODO: Remove duplicate reasoning (multiple narrative paths could lead to same inv placement)
+
+            log.info(nodeInfo);
+
+            log.info(`Inserting node: ${nodeInfo.nodeToInsert.args[0].value}`)
+            const found = this.findNodeByID(this.narrativeIR.narrative, nodeInfo.decisionNodeId);
+
+            if (!found) {
+                log.info("Could not find the decision node");
+                continue;
+            }
+
+            found.body.splice(found.index, 0, nodeInfo.nodeToInsert);
+
+            log.info("Updated narrative with inserted node:")
+            log.info(JSON.stringify(this.narrativeIR.narrative,null,2));
         }
     }
 }

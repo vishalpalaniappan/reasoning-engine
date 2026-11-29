@@ -45,6 +45,9 @@ class NarrativeValidator {
             if ("body" in node) {
                 await this.visit(node["body"], level + 2);
             }
+            if ("else" in node) {
+                await this.visit(node["else"], level + 2);
+            }
         }
     }
 

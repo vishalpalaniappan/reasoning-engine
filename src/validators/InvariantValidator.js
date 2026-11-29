@@ -226,6 +226,10 @@ export default class InvariantValidator {
                 const found = this.findNodeByID(node.body, id);
                 if (found) return found;
             }
+            if ("else" in node) {
+                const found = this.findNodeByID(node.else, id);
+                if (found) return found;
+            }
         }
     }
 

@@ -1,6 +1,12 @@
 import jsonata from "jsonata";
+import fsPromises from "node:fs/promises";
+import path from "path";
 import { NarrativeFinder } from "../narrative_processor/NarrativeFinder.js";
 import { getLogger } from '../logger/logger.js';
+
+import { fileURLToPath } from "url";
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const log = getLogger('invariant');
 /**
@@ -26,6 +32,14 @@ export default class InvariantValidator {
         log.info("============================================");
         await this.validate();
         this.insertNodes();
+        await this.writeUpdatedNarrativeToFile();
+    }
+
+    async writeUpdatedNarrativeToFile () {
+        // Write the fetched schema to file for inspection
+        const UPDATED_NARRATIVE_PATH = path.join(__dirname, "..", "..", "output", "updatedNarrative.json");
+        await fsPromises.writeFile(UPDATED_NARRATIVE_PATH, JSON.stringify(this.narrativeIR, null, 4));
+        log.info("Updated narrative written to file.");
     }
 
     async validate() {
@@ -243,9 +257,7 @@ export default class InvariantValidator {
             }
 
             found.body.splice(found.index, 0, nodeInfo.nodeToInsert);
-
-            log.info("Updated narrative with inserted node:")
-            log.info(JSON.stringify(this.narrativeIR.narrative,null,2));
+            log.info("Inserted node into narrative.")
         }
     }
 }

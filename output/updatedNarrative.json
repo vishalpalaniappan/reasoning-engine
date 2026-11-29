@@ -1,0 +1,717 @@
+{
+    "$schema": "https://vishalpalaniappan.github.io/artha-primitives/img/artha.schema.json",
+    "metadata": "Meaning of Coffee Shop.",
+    "initialBehavior": "coffee_shop",
+    "narrative": [
+        {
+            "name": "behavior",
+            "behaviorName": "coffee_shop",
+            "attributes": [],
+            "body": [
+                {
+                    "name": "introduce",
+                    "alias": {
+                        "aliasName": "shopping_cart",
+                        "introduce": true
+                    },
+                    "args": [
+                        {
+                            "argName": "role",
+                            "argType": "const",
+                            "value": "shopping_cart"
+                        },
+                        {
+                            "argName": "participant",
+                            "argType": "const",
+                            "value": "Cart"
+                        },
+                        {
+                            "argName": "persist",
+                            "argType": "const",
+                            "value": true
+                        }
+                    ],
+                    "id": "671c17d6-46a4-4122-8d8d-7d534dee3bae"
+                },
+                {
+                    "name": "terminal_display",
+                    "args": [
+                        {
+                            "argName": "message",
+                            "argType": "const",
+                            "value": "\nWelcome to Cabbage Corp Coffee Shop."
+                        }
+                    ],
+                    "id": "9a30536e-4ddd-47fc-8173-33037d5d0c53"
+                },
+                {
+                    "name": "invoke",
+                    "behaviorName": "visitShop",
+                    "args": [],
+                    "id": "43152a16-10ed-4c9b-a4b9-18c49de24b24"
+                },
+                {
+                    "name": "terminal_display",
+                    "args": [
+                        {
+                            "argName": "message",
+                            "argType": "const",
+                            "value": "Thanks for visiting Cabbage Corp Coffee Shop."
+                        }
+                    ],
+                    "id": "bdd0f454-4ea9-4973-ad9d-3ccafc8ef35e"
+                }
+            ],
+            "id": "3b7813a5-191c-4806-9596-3f948d6bbf68"
+        },
+        {
+            "name": "behavior",
+            "behaviorName": "visitShop",
+            "attributes": [],
+            "body": [
+                {
+                    "name": "introduce",
+                    "alias": {
+                        "aliasName": "menu",
+                        "introduce": true
+                    },
+                    "args": [
+                        {
+                            "argName": "role",
+                            "argType": "const",
+                            "value": "menu"
+                        },
+                        {
+                            "argName": "participant",
+                            "argType": "const",
+                            "value": "Menu"
+                        },
+                        {
+                            "argName": "persist",
+                            "argType": "const",
+                            "value": false
+                        }
+                    ],
+                    "id": "0d9de205-f25b-47be-a5da-54df5395a162"
+                },
+                {
+                    "name": "terminal_display",
+                    "args": [
+                        {
+                            "argName": "message",
+                            "argType": "name",
+                            "value": "menu"
+                        }
+                    ],
+                    "id": "ed5c3496-b17d-4e60-b2f0-3a602d35816a"
+                },
+                {
+                    "name": "terminal_input",
+                    "alias": {
+                        "aliasName": "user_choice",
+                        "introduce": true
+                    },
+                    "args": [],
+                    "id": "5fd6fece-3d92-4012-b636-0c0e40810670"
+                },
+                {
+                    "name": "equals",
+                    "alias": {
+                        "aliasName": "user_chose_coffee",
+                        "introduce": true
+                    },
+                    "args": [
+                        {
+                            "argName": "value1",
+                            "argType": "name",
+                            "value": "user_choice"
+                        },
+                        {
+                            "argName": "value2",
+                            "argType": "const",
+                            "value": "a"
+                        }
+                    ],
+                    "id": "289dace1-b5a7-4404-bb7b-818b9cc3545f"
+                },
+                {
+                    "name": "if",
+                    "args": [
+                        {
+                            "argName": "condition",
+                            "argType": "name",
+                            "value": "user_chose_coffee"
+                        }
+                    ],
+                    "body": [
+                        {
+                            "name": "invoke",
+                            "behaviorName": "addCoffeeToCart",
+                            "args": [],
+                            "id": "bd41e951-692c-4125-82da-fb84bd70a666"
+                        },
+                        {
+                            "name": "invoke",
+                            "behaviorName": "visitShop",
+                            "args": [],
+                            "id": "e1c4cc56-542b-4e45-a22b-8d98cba2b0a5"
+                        }
+                    ],
+                    "id": "e3218242-c736-4693-9b31-2cc5cd238654"
+                },
+                {
+                    "name": "equals",
+                    "alias": {
+                        "aliasName": "user_chose_display",
+                        "introduce": true
+                    },
+                    "args": [
+                        {
+                            "argName": "value1",
+                            "argType": "name",
+                            "value": "user_choice"
+                        },
+                        {
+                            "argName": "value2",
+                            "argType": "const",
+                            "value": "d"
+                        }
+                    ],
+                    "id": "3916de79-2425-4d28-b3f9-33ff65f9f009"
+                },
+                {
+                    "name": "if",
+                    "args": [
+                        {
+                            "argName": "condition",
+                            "argType": "name",
+                            "value": "user_chose_display"
+                        }
+                    ],
+                    "body": [
+                        {
+                            "name": "invoke",
+                            "behaviorName": "displayCart",
+                            "args": [],
+                            "id": "1248f47b-19d5-4380-bbeb-c2c6987e8fdd"
+                        },
+                        {
+                            "name": "invoke",
+                            "behaviorName": "visitShop",
+                            "args": [],
+                            "id": "61e6b19f-7016-4347-90ac-e55ad5c5f32e"
+                        }
+                    ],
+                    "id": "641918bf-43eb-4439-a2f8-02eb6321342c"
+                },
+                {
+                    "name": "equals",
+                    "alias": {
+                        "aliasName": "user_chose_checkout",
+                        "introduce": true
+                    },
+                    "args": [
+                        {
+                            "argName": "value1",
+                            "argType": "name",
+                            "value": "user_choice"
+                        },
+                        {
+                            "argName": "value2",
+                            "argType": "const",
+                            "value": "c"
+                        }
+                    ],
+                    "id": "ecf56639-68e7-4683-a5e4-289d1299a178"
+                },
+                {
+                    "name": "if",
+                    "args": [
+                        {
+                            "argName": "condition",
+                            "argType": "name",
+                            "value": "user_chose_checkout"
+                        }
+                    ],
+                    "body": [
+                        {
+                            "name": "terminal_display",
+                            "args": [
+                                {
+                                    "argName": "message",
+                                    "argType": "const",
+                                    "value": "User chose to checkout cart."
+                                }
+                            ],
+                            "id": "a1092719-5797-4d49-a297-77f6de531aff"
+                        },
+                        {
+                            "name": "invoke",
+                            "behaviorName": "checkoutCart",
+                            "args": [],
+                            "id": "f5cf1173-33f6-431a-8921-bdbdf2a947d0"
+                        }
+                    ],
+                    "id": "0d4d3d0f-62c4-4d2f-9cdf-299e513d03e3"
+                },
+                {
+                    "name": "equals",
+                    "alias": {
+                        "aliasName": "user_chose_remove",
+                        "introduce": true
+                    },
+                    "args": [
+                        {
+                            "argName": "value1",
+                            "argType": "name",
+                            "value": "user_choice"
+                        },
+                        {
+                            "argName": "value2",
+                            "argType": "const",
+                            "value": "r"
+                        }
+                    ],
+                    "id": "d9c0707f-0800-475d-9625-09d0a5c3404f"
+                },
+                {
+                    "name": "terminal_display",
+                    "args": [
+                        {
+                            "argName": "message",
+                            "argType": "const",
+                            "value": "Reason about world state for remove_from_end_of_list and property length\n"
+                        }
+                    ]
+                },
+                {
+                    "name": "terminal_display",
+                    "args": [
+                        {
+                            "argName": "message",
+                            "argType": "const",
+                            "value": "Reason about world state for remove_from_end_of_list and property length\n"
+                        }
+                    ]
+                },
+                {
+                    "name": "if",
+                    "args": [
+                        {
+                            "argName": "condition",
+                            "argType": "name",
+                            "value": "user_chose_remove"
+                        }
+                    ],
+                    "body": [
+                        {
+                            "name": "terminal_display",
+                            "args": [
+                                {
+                                    "argName": "message",
+                                    "argType": "const",
+                                    "value": "User chose to remove item from cart."
+                                }
+                            ],
+                            "id": "7acb7e8d-30d3-456d-9b93-a271002a94fc"
+                        },
+                        {
+                            "name": "remove_from_end_of_list",
+                            "args": [
+                                {
+                                    "argName": "list",
+                                    "argType": "name",
+                                    "value": "shopping_cart"
+                                }
+                            ],
+                            "id": "6338795e-ab51-4421-ad96-42c4fe2b647f"
+                        },
+                        {
+                            "name": "invoke",
+                            "behaviorName": "visitShop",
+                            "args": [],
+                            "id": "c0adb765-3c19-4792-992b-9a1e58daee35"
+                        }
+                    ],
+                    "id": "93d0f5a7-4cdf-43b4-94e4-4aa038b519cd"
+                }
+            ],
+            "id": "e57e69d9-a0f7-44e3-884a-cd2aac3850be"
+        },
+        {
+            "name": "behavior",
+            "behaviorName": "addCoffeeToCart",
+            "attributes": [],
+            "body": [
+                {
+                    "name": "terminal_display",
+                    "args": [
+                        {
+                            "argName": "message",
+                            "argType": "const",
+                            "value": "User chose to add coffee to cart."
+                        }
+                    ],
+                    "id": "1b999b6e-b046-480d-83de-a8536176e919"
+                },
+                {
+                    "name": "insert_at_end_of_list",
+                    "args": [
+                        {
+                            "argName": "item",
+                            "argType": "const",
+                            "value": "coffee"
+                        },
+                        {
+                            "argName": "list",
+                            "argType": "name",
+                            "value": "shopping_cart"
+                        }
+                    ],
+                    "id": "dc3d5587-02ac-414e-8701-925dcdb555f5"
+                }
+            ],
+            "id": "7c7ade5c-39ec-4797-9f20-8d1cae49f286"
+        },
+        {
+            "name": "behavior",
+            "behaviorName": "displayCart",
+            "attributes": [],
+            "body": [
+                {
+                    "name": "terminal_display",
+                    "args": [
+                        {
+                            "argName": "message",
+                            "argType": "const",
+                            "value": "User chose to display cart."
+                        }
+                    ],
+                    "id": "26f70463-c3ef-4eb7-9bbc-fef5e1a71620"
+                },
+                {
+                    "name": "terminal_display",
+                    "args": [
+                        {
+                            "argName": "message",
+                            "argType": "name",
+                            "value": "shopping_cart"
+                        }
+                    ],
+                    "id": "4377189a-61ce-4e22-8922-2b17047d9714"
+                }
+            ],
+            "id": "16103199-6fc8-4a43-a35b-0dec3344239f"
+        },
+        {
+            "name": "behavior",
+            "behaviorName": "checkoutCart",
+            "attributes": [],
+            "body": [
+                {
+                    "name": "get_length",
+                    "alias": {
+                        "aliasName": "numItemsInCart",
+                        "aliasStructuralType": "int",
+                        "introduce": true
+                    },
+                    "args": [
+                        {
+                            "argName": "list",
+                            "argType": "name",
+                            "value": "shopping_cart"
+                        }
+                    ],
+                    "id": "b5ad24f2-74ff-4122-ae4e-cacaa0518081"
+                },
+                {
+                    "name": "introduce",
+                    "alias": {
+                        "aliasName": "coffee_cost",
+                        "introduce": true
+                    },
+                    "args": [
+                        {
+                            "argName": "role",
+                            "argType": "const",
+                            "value": "coffee_cost"
+                        },
+                        {
+                            "argName": "participant",
+                            "argType": "const",
+                            "value": "CostOfCoffee"
+                        },
+                        {
+                            "argName": "persist",
+                            "argType": "const",
+                            "value": false
+                        }
+                    ],
+                    "id": "6fcaabc7-80af-414f-af5c-b6d84175a6c0"
+                },
+                {
+                    "name": "introduce",
+                    "alias": {
+                        "aliasName": "total_cart_cost",
+                        "introduce": true
+                    },
+                    "args": [
+                        {
+                            "argName": "role",
+                            "argType": "const",
+                            "value": "total_cart_cost"
+                        },
+                        {
+                            "argName": "participant",
+                            "argType": "const",
+                            "value": "TotalCost"
+                        },
+                        {
+                            "argName": "persist",
+                            "argType": "const",
+                            "value": true
+                        }
+                    ],
+                    "id": "e777c651-91ac-4260-89e4-e95fde8e5d4f"
+                },
+                {
+                    "name": "multiply",
+                    "alias": {
+                        "aliasName": "total_cart_cost",
+                        "aliasStructuralType": "float"
+                    },
+                    "args": [
+                        {
+                            "argName": "multiplicand",
+                            "argType": "name",
+                            "value": "numItemsInCart"
+                        },
+                        {
+                            "argName": "multiplier",
+                            "argType": "name",
+                            "value": "coffee_cost"
+                        }
+                    ],
+                    "id": "59c45dcf-83c0-403c-a2da-29e8de3afef2"
+                },
+                {
+                    "name": "terminal_display",
+                    "args": [
+                        {
+                            "argName": "message",
+                            "argType": "const",
+                            "value": "\nPlease enter the amount owed to pay bill (in CAD):"
+                        }
+                    ],
+                    "id": "4ac83982-dc51-4069-8aa9-5c028c647ac8"
+                },
+                {
+                    "name": "terminal_display",
+                    "args": [
+                        {
+                            "argName": "message",
+                            "argType": "name",
+                            "value": "total_cart_cost"
+                        }
+                    ],
+                    "id": "bf90c69c-d0cb-425d-8989-0b76960ab9b7"
+                },
+                {
+                    "name": "terminal_input",
+                    "alias": {
+                        "aliasName": "user_payment",
+                        "aliasStructuralType": "string",
+                        "introduce": true
+                    },
+                    "args": [],
+                    "id": "3cca7162-d026-41fa-b9ec-17d2c6e6b60a"
+                },
+                {
+                    "name": "cast_string_to_float",
+                    "alias": {
+                        "aliasName": "user_payment_num"
+                    },
+                    "args": [
+                        {
+                            "argName": "str",
+                            "argType": "name",
+                            "value": "user_payment"
+                        }
+                    ],
+                    "id": "ea2a7e09-bfe3-4485-a59a-83540794eed9"
+                },
+                {
+                    "name": "not_equals",
+                    "alias": {
+                        "aliasName": "payment_invalid",
+                        "aliasStructuralType": "boolean",
+                        "introduce": true
+                    },
+                    "args": [
+                        {
+                            "argName": "value1",
+                            "argType": "name",
+                            "value": "user_payment_num"
+                        },
+                        {
+                            "argName": "value2",
+                            "argType": "name",
+                            "value": "total_cart_cost"
+                        }
+                    ],
+                    "id": "76c714e2-625f-4635-8fa1-1951bef64ba7"
+                },
+                {
+                    "name": "if",
+                    "args": [
+                        {
+                            "argName": "condition",
+                            "argType": "name",
+                            "value": "payment_invalid"
+                        }
+                    ],
+                    "body": [
+                        {
+                            "name": "terminal_display",
+                            "args": [
+                                {
+                                    "argName": "message",
+                                    "argType": "const",
+                                    "value": "Payment invalid, try again."
+                                }
+                            ],
+                            "id": "d4ad789a-e05e-43ca-a303-0cd6c114ceb5"
+                        },
+                        {
+                            "name": "invoke",
+                            "behaviorName": "checkoutCart",
+                            "args": [],
+                            "id": "9e0605db-f025-417a-82ac-9be9711e86aa"
+                        }
+                    ],
+                    "id": "42a1c55c-52de-42b7-9597-947bd82ed843"
+                }
+            ],
+            "id": "962cec27-38bd-4b27-b3b5-2beee70422b0"
+        },
+        {
+            "name": "participant",
+            "participantName": "Cart",
+            "body": [
+                {
+                    "name": "structural_type",
+                    "args": [
+                        {
+                            "argName": "value",
+                            "argType": "const",
+                            "value": "list"
+                        }
+                    ],
+                    "id": "c4546e2f-892f-44e1-9fe6-d56ce1af97fc"
+                },
+                {
+                    "name": "initial_value",
+                    "args": [
+                        {
+                            "argName": "value",
+                            "argType": "const",
+                            "value": []
+                        }
+                    ],
+                    "id": "c2623afd-c76c-4aad-b633-726c753b9bcd"
+                },
+                {
+                    "name": "list_contains",
+                    "args": [
+                        {
+                            "argName": "value",
+                            "argType": "const",
+                            "value": [
+                                "Coffee",
+                                "Bagel"
+                            ]
+                        }
+                    ],
+                    "id": "46de69cc-6f54-4cd8-8f49-33aa599e5653"
+                }
+            ],
+            "id": "74ce89da-5610-43a7-8e42-2bd6bea33420"
+        },
+        {
+            "name": "participant",
+            "participantName": "Menu",
+            "body": [
+                {
+                    "name": "structural_type",
+                    "args": [
+                        {
+                            "argName": "value",
+                            "argType": "const",
+                            "value": "string"
+                        }
+                    ],
+                    "id": "454705f1-fa49-44fc-8011-f31cf9ed685d"
+                },
+                {
+                    "name": "initial_value",
+                    "args": [
+                        {
+                            "argName": "value",
+                            "argType": "const",
+                            "value": "\"\\nEnter a to add coffee to cart($1.80), d to display shopping cart, c to checkout, r to remove from cart and anything else to exit.\""
+                        }
+                    ],
+                    "id": "3b3d6ef0-a353-44a2-b482-220bfb984f28"
+                }
+            ],
+            "id": "b77de3a8-8fe2-40b0-9b6b-45f33b5fd78b"
+        },
+        {
+            "name": "participant",
+            "participantName": "CostOfCoffee",
+            "body": [
+                {
+                    "name": "structural_type",
+                    "args": [
+                        {
+                            "argName": "value",
+                            "argType": "const",
+                            "value": "float"
+                        }
+                    ],
+                    "id": "038d3dd7-a57e-4218-9ed8-6dbdd8a25f10"
+                },
+                {
+                    "name": "initial_value",
+                    "args": [
+                        {
+                            "argName": "value",
+                            "argType": "const",
+                            "value": 1.8
+                        }
+                    ],
+                    "id": "c43386d0-2df9-4acd-abd1-1b41033fbf3d"
+                }
+            ],
+            "id": "21aefef4-babd-4df5-84e5-389312c3f79b"
+        },
+        {
+            "name": "participant",
+            "participantName": "TotalCost",
+            "body": [
+                {
+                    "name": "structural_type",
+                    "args": [
+                        {
+                            "argName": "value",
+                            "argType": "const",
+                            "value": "float"
+                        }
+                    ],
+                    "id": "7500724d-bade-42cf-b16a-ab492de8b0ce"
+                }
+            ],
+            "id": "9d2f90d6-501c-4af8-8cce-b80752f9a8b0"
+        }
+    ]
+}

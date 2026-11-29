@@ -126,28 +126,6 @@
                     ]
                 },
                 {
-                    "name": "if",
-                    "args": [
-                        {
-                            "argName": "condition",
-                            "argType": "name",
-                            "value": "user_chose_coffee"
-                        }
-                    ],
-                    "body": [
-                        {
-                            "name": "invoke",
-                            "behaviorName": "addCoffeeToCart",
-                            "args": []
-                        },
-                        {
-                            "name": "invoke",
-                            "behaviorName": "visitShop",
-                            "args": []
-                        }
-                    ]
-                },
-                {
                     "name": "equals",
                     "alias": {
                         "aliasName": "user_chose_display",
@@ -163,28 +141,6 @@
                             "argName": "value2",
                             "argType": "const",
                             "value": "d"
-                        }
-                    ]
-                },
-                {
-                    "name": "if",
-                    "args": [
-                        {
-                            "argName": "condition",
-                            "argType": "name",
-                            "value": "user_chose_display"
-                        }
-                    ],
-                    "body": [
-                        {
-                            "name": "invoke",
-                            "behaviorName": "displayCart",
-                            "args": []
-                        },
-                        {
-                            "name": "invoke",
-                            "behaviorName": "visitShop",
-                            "args": []
                         }
                     ]
                 },
@@ -208,19 +164,135 @@
                     ]
                 },
                 {
+                    "name": "equals",
+                    "alias": {
+                        "aliasName": "user_chose_remove",
+                        "introduce": true
+                    },
+                    "args": [
+                        {
+                            "argName": "value1",
+                            "argType": "name",
+                            "value": "user_choice"
+                        },
+                        {
+                            "argName": "value2",
+                            "argType": "const",
+                            "value": "r"
+                        }
+                    ]
+                },
+                {
                     "name": "if",
                     "args": [
                         {
                             "argName": "condition",
                             "argType": "name",
-                            "value": "user_chose_checkout"
+                            "value": "user_chose_coffee"
                         }
                     ],
                     "body": [
                         {
                             "name": "invoke",
-                            "behaviorName": "checkoutCart",
+                            "behaviorName": "addCoffeeToCart",
                             "args": []
+                        },
+                        {
+                            "name": "invoke",
+                            "behaviorName": "visitShop",
+                            "args": []
+                        }
+                    ],
+                    "else": [
+                        {
+                            "name": "if",
+                            "args": [
+                                {
+                                    "argName": "condition",
+                                    "argType": "name",
+                                    "value": "user_chose_display"
+                                }
+                            ],
+                            "body": [
+                                {
+                                    "name": "invoke",
+                                    "behaviorName": "displayCart",
+                                    "args": []
+                                },
+                                {
+                                    "name": "invoke",
+                                    "behaviorName": "visitShop",
+                                    "args": []
+                                }
+                            ],
+                            "else": [
+                                {
+                                    "name": "if",
+                                    "args": [
+                                        {
+                                            "argName": "condition",
+                                            "argType": "name",
+                                            "value": "user_chose_checkout"
+                                        }
+                                    ],
+                                    "body": [
+                                        {
+                                            "name": "terminal_display",
+                                            "args": [
+                                                {
+                                                    "argName": "message",
+                                                    "argType": "const",
+                                                    "value": "User chose to checkout cart."
+                                                }   
+                                            ]
+                                        },
+                                        {
+                                            "name": "invoke",
+                                            "behaviorName": "checkoutCart",
+                                            "args": []
+                                        }
+                                    ],
+                                    "else": [
+                                        {
+                                            "name": "if",
+                                            "args": [
+                                                {
+                                                    "argName": "condition",
+                                                    "argType": "name",
+                                                    "value": "user_chose_remove"
+                                                }
+                                            ],
+                                            "body": [
+                                                {
+                                                    "name": "terminal_display",
+                                                    "args": [
+                                                        {
+                                                            "argName": "message",
+                                                            "argType": "const",
+                                                            "value": "User chose to remove item from cart."
+                                                        }   
+                                                    ]
+                                                },
+                                                {
+                                                    "name": "remove_from_end_of_list",
+                                                    "args": [
+                                                        {
+                                                            "argName": "list",
+                                                            "argType": "name",
+                                                            "value": "shopping_cart"
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "name": "invoke",
+                                                    "behaviorName": "visitShop",
+                                                    "args": []
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
                         }
                     ]
                 }
@@ -290,16 +362,6 @@
             "behaviorName": "checkoutCart",
             "attributes": [],
             "body": [
-                {
-                    "name": "terminal_display",
-                    "args": [
-                        {
-                            "argName": "message",
-                            "argType": "const",
-                            "value": "User chose to checkout cart."
-                        }   
-                    ]
-                },
                 {
                     "name": "get_length",
                     "alias": {
@@ -382,18 +444,6 @@
                     ]
                 },
                 {
-                    "name": "invoke",
-                    "behaviorName": "acceptPayment",
-                    "args": []
-                }
-            ]
-        },
-        {
-            "name": "behavior",
-            "behaviorName": "acceptPayment",
-            "attributes": [],
-            "body": [
-                {
                     "name": "terminal_display",
                     "args": [
                         {
@@ -475,7 +525,7 @@
                         },
                         {
                             "name": "invoke",
-                            "behaviorName": "acceptPayment",
+                            "behaviorName": "checkoutCart",
                             "args": []
                         }
                     ]
@@ -492,7 +542,7 @@
                         {
                             "argName": "value",
                             "argType": "const",
-                            "value": "string"
+                            "value": "list"
                         }
                     ]
                 },
@@ -538,7 +588,7 @@
                         {
                             "argName": "value",
                             "argType": "const",
-                            "value": "\"\\nEnter a to add coffee to cart($1.80), d to display shopping cart, c to checkout and anything else to exit.\""
+                            "value": "\"\\nEnter a to add coffee to cart($1.80), d to display shopping cart, c to checkout, r to remove from cart and anything else to exit.\""
                         }
                     ]
                 }

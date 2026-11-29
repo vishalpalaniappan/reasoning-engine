@@ -199,5 +199,17 @@ export default class InvariantValidator {
         log.info("Nodes to insert:");
         log.info(JSON.stringify(this.nodesToInsert, null, 2));
         log.info("Inserting nodes that reason about world meaning to select semantically valid narrative.")
+
+
+        for (const nodeInfo of this.nodesToInsert) {
+            const decisionNodeId = nodeInfo.decisionNodeId;
+            const nodeToInsert = nodeInfo.nodeToInsert;
+
+            // Insert node before node with the decision ID.
+            // This is a temporary synthesis (just display message), it will be replaced with
+            // the actual reasoning.
+
+            log.info(`Inserting node: ${nodeToInsert.args[0].value}`)
+        }
     }
 }

@@ -1,5 +1,5 @@
 import { NarrativeFinder } from '../src/narrative_processor/NarrativeFinder.js';
-import { assignIdsToNodes } from "../src/assignIdsToNodes.js";
+import { assignIdsToNodes } from "../src/assignIdToNodes.js";
 import jsonata from 'jsonata';
 import path from "path";
 import fs from "node:fs";
@@ -30,7 +30,7 @@ const run = async () => {
 
     await fsPromises.writeFile(
         "./test/output/branch_test.json",
-        JSON.stringify(finder.foundNarratives.generateReport(), null, 4)
+        JSON.stringify(finder.foundNarratives.report, null, 4)
     );
 }
 

@@ -18,6 +18,9 @@ export class Narrative {
     /**
      * Gets the current narrative from the top of the stack.
      * 
+     * TODO: Rename this to get current behavior, it is the same
+     * name as the Narratives class and it can cause confusion.
+     * 
      * @returns {Array}
      */
     getCurrentNarrative () {
@@ -40,6 +43,15 @@ export class Narrative {
      */
     shift() {
         return this.getCurrentNarrative().shift();
+    }
+
+    /**
+     * Add the node to the start of the narrative
+     * 
+     * @param {Object} node 
+     */
+    addToStart(node) {
+        this.getCurrentNarrative().unshift(node);
     }
 
     /**

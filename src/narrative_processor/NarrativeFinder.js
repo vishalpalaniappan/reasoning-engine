@@ -100,6 +100,9 @@ export class NarrativeFinder {
         // Classify node name to select behavior
         if (currNode.name === "if") {
             //console.log("\nBranching");
+            if ("else" in currNode) {
+                this.narratives.insertAtStartOfNarrative(currNode.else);
+            }
             this.foundNarratives.branchNarrative();
             this.narratives.branch(currNode.body);
         } else if (currNode.name === "invoke") {

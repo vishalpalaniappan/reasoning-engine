@@ -25,6 +25,17 @@ export class Narratives {
     }
 
     /**
+     * Insert the nodes at the start of the narrative
+     * @param {Array} nodes 
+     */
+    insertAtStartOfNarrative (nodes) {
+        // Reverse nodes because I'm adding to start.
+        for (const node of nodes.reverse()) {
+            this.getCurrentNarrative().addToStart(node);
+        }
+    }
+
+    /**
      * Add the nodes of the narrative to the stack.
      * 
      * @param {Array} narrative 
